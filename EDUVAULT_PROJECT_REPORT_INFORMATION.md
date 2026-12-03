@@ -16,7 +16,7 @@
 | **Section** | A9 |
 | **Application Type** | Full-Stack Web Application (MERN Stack) |
 | **User Roles** | Exactly 2 roles: `student` and `admin` (no teacher role or teacher registration) |
-| **Project Status** | Working local full-stack MVP connected to MongoDB Atlas and Cloudinary; cloud deployment to Render/Vercel not yet executed |
+| **Project Status** | Deployed and live in production: Frontend on Vercel (`https://edu-vault-rouge-ten.vercel.app/`), Backend API on Render (`https://eduvault-ji6n.onrender.com`), Database on MongoDB Atlas, and Cloud Media Storage on Cloudinary |
 
 ---
 
@@ -49,13 +49,13 @@ College students frequently rely on scattered messaging groups, unorganized clou
 - Student authentication, persistent MongoDB-backed bookmarks, browser-stored recently viewed history, student resource upload, submission status tracking, editing/deleting pending items, and editing/resubmitting rejected items.
 - Admin console with overview KPIs, Resource Approvals moderation queue, direct uploads, resource edit/delete, subject category management, and student account activation/suspension.
 - Dual-mode file storage: Cloudinary cloud storage (`eduvault/materials`) when configured, with automatic fallback to local disk (`server/uploads/`).
+- Production cloud deployment on Vercel (React + Vite SPA with `client/vercel.json` rewrites) and Render (Node/Express Web Service via `render.yaml` with `trust proxy` and cross-origin cookie + `Bearer` token auth).
 
 ### Outside Current Scope (Not Implemented)
 - Teacher/faculty third role.
 - Student profile editing or password reset / email recovery.
 - Ratings, comments, or peer reviews on resources.
 - Automated email or real-time push notifications.
-- Automated cloud hosting deployment (Render/Vercel configuration documented, not deployed).
 
 ---
 
@@ -458,7 +458,7 @@ erDiagram
 | **TC-14** | Public Search & Combined Filters | Query `GET /api/resources?q=Sorting&subject=data-structures-and-algorithms&type=PPT` | Returns matching `Sorting Algorithms` PPT resource | Verified `200` with `Sorting Algorithms` in results | **Passed** |
 | **TC-15** | Bookmarks CRUD | Student adds, lists, and deletes bookmark for an approved resource | `201` add, `200` list (`length: 1`), `200` delete | Verified `201`, `200` (`length: 1`), `200` | **Passed** |
 | **TC-16** | Live Browser UI & Responsiveness | Interactive inspection of React UI across desktop/tablet/mobile in Chrome | Clean layout, zero console errors, responsive navigation | Could not attach Chrome (`DevToolsActivePort` missing) | **Not Tested** |
-| **TC-17** | Cloud Deployment (Render/Vercel) | Verify live production URLs and cross-origin cookies | Deployed frontend & backend live | Deployment not yet executed | **Not Tested** |
+| **TC-17** | Cloud Deployment (Render/Vercel) | Verify live production health, MongoDB Atlas stats, CORS, Vercel SPA routing, JS API target, and PDF delivery | `200 OK` across Render API, Vercel SPA routes, CORS header, and PDF preview | Render `/api/health` (`200`), `/api/resources/stats` (`200`, `18` resources, `10` subjects), `access-control-allow-origin: https://edu-vault-rouge-ten.vercel.app`, Vercel `/` & `/explore` (`200`), bundle targets `eduvault-ji6n.onrender.com`, Render PDF (`200`, `x-frame-options: null`) | **Passed** |
 
 ---
 
@@ -486,7 +486,19 @@ erDiagram
 | 18 | Error handling | Centralized API error responses, 404 handler, UI toast/error states | `errorHandler`, `notFound`, `extractErrorMessage`, inline alerts implemented & tested | **Completed** | `server/middleware/errorMiddleware.js`, `client/src/services/api.js` |
 | 19 | Security implementation | `bcryptjs`, JWT cookies, RBAC, helmet, CORS, rate limit, ownership checks | Implemented & verified (`403` on unauthorized admin/student actions) | **Completed** | `server/middleware/authMiddleware.js`, `server/server.js` |
 | 20 | Testing | Automated API/security tests + browser UI check | API & moderation suites passed; automated headless Chrome UI test not executed | **Partially Completed** | Scratch integration scripts (`verify_api.mjs`, `verify_moderation_workflow.mjs`) |
-| 21 | Deployment | Host frontend (Vercel/Render) & backend (Render) | Build/deploy instructions documented; live cloud deployment not executed | **Not Implemented** | `README.md` |
+| 21 | Deployment | Host frontend (Vercel) & backend (Render) | Frontend live at `https://edu-vault-rouge-ten.vercel.app/` (`client/vercel.json`); Backend live at `https://eduvault-ji6n.onrender.com` (`render.yaml`, `trust proxy`, `Bearer` fallback) and verified end-to-end | **Completed** | `render.yaml`, `client/vercel.json`, `README.md` |
+
+---
+
+### Live Production Deployment Summary
+
+| Layer | Platform | Live Endpoint / Configuration | Notes |
+| :--- | :--- | :--- | :--- |
+| **Frontend SPA** | Vercel | `https://edu-vault-rouge-ten.vercel.app/` | Root dir `client/`, `vite build`, SPA rewrites via `client/vercel.json`, `VITE_API_URL` pointed to Render API |
+| **Backend REST API** | Render (Web Service) | `https://eduvault-ji6n.onrender.com` | Root dir `server/`, `npm start`, `trust proxy: 1`, `CLIENT_URL` restricted to Vercel origin, health check at `/api/health` |
+| **Database** | MongoDB Atlas | Cluster `eduvault1` (`db: eduvault`) | Network access open for Render (`0.0.0.0/0`), seeded with 10 subjects & sample resources |
+| **File Storage** | Cloudinary | Folder `eduvault/materials` | Handles new student/admin uploads (`raw` / `video`); seeded sample files served from `server/uploads/samples/` |
+| **Free-Tier Behavior** | Render Free Plan | Cold-start spin-down after ~15 min idle | First request after inactivity takes ~30–50s to wake the backend instance |
 
 ---
 
@@ -517,7 +529,7 @@ EduVault delivers a complete, security-enforced, full-stack academic material re
 
 ## 23. Screenshots & Diagrams Required for the University Report
 
-### Recommended Screenshots to Capture Manually (from `http://localhost:5173/`)
+### Recommended Screenshots to Capture Manually (from `https://edu-vault-rouge-ten.vercel.app/` or `http://localhost:5173/`)
 1. **Home Page** (Hero search, live statistics Bento cards, featured resources)
 2. **Subjects Page** (`/subjects` showing all 10 academic subjects and counts)
 3. **Explore Materials Page** (`/explore` with combined filters and search results)
@@ -550,4 +562,5 @@ EduVault delivers a complete, security-enforced, full-stack academic material re
 - **Controllers & Services**: `server/controllers/authController.js`, `server/controllers/resourceController.js`, `server/controllers/adminController.js`, `server/controllers/subjectController.js`, `server/controllers/bookmarkController.js`, `server/services/storageService.js`
 - **Routes & Seeder**: `server/routes/*.js`, `server/seeds/seed.js`, `server/seeds/sampleFileGenerator.js`
 - **Frontend Core & Context**: `client/src/App.jsx`, `client/src/context/AuthContext.jsx`, `client/src/services/*.js`, `client/src/utils/formatters.js`
+- **Deployment & Build Configs**: `render.yaml`, `client/vercel.json`, `.env.example`, `README.md`
 - **Frontend UI & Pages**: `client/src/components/Navbar.jsx`, `client/src/components/UploadResourceForm.jsx`, `client/src/pages/HomePage.jsx`, `client/src/pages/ExplorePage.jsx`, `client/src/pages/ResourceDetailsPage.jsx`, `client/src/pages/StudentDashboardPage.jsx`, `client/src/pages/AdminDashboardPage.jsx`
