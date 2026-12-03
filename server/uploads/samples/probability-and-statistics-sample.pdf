@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 1037 >> stream
+0.424 0.388 0.710 rg
+48 770 499 4 re f
+BT /F2 10 Tf 0.424 0.388 0.710 rg 48 752 Td
+(EDUVAULT STUDY GUIDE  |  MATHEMATICS  |  Probability Theory) Tj ET
+BT /F2 18 Tf 0.149 0.200 0.290 rg
+1 0 0 1 48 720 Tm (Probability and Statistics) Tj
+ET
+0.910 0.918 0.945 RG 1 w 48 688 m 547 688 l S
+BT /F2 12 Tf 0.149 0.200 0.290 rg 1 0 0 1 48 664 Tm (1. Conditional Probability & Bayes Theorem) Tj ET
+BT /F1 10.5 Tf 0.280 0.320 0.400 rg
+1 0 0 1 48 646 Tm (P\(A|B\) = P\(A and B\) / P\(B\). Bayes theorem updates prior belief P\(A\) to posterior) Tj
+1 0 0 1 48 631 Tm (probability P\(A|B\) after observing evidence B.) Tj
+ET
+BT /F2 12 Tf 0.149 0.200 0.290 rg 1 0 0 1 48 603 Tm (2. Expectation & Variance) Tj ET
+BT /F1 10.5 Tf 0.280 0.320 0.400 rg
+1 0 0 1 48 585 Tm (Expected value E[X] measures central tendency, while Variance Var\(X\) = E[X^2] -) Tj
+1 0 0 1 48 570 Tm (\(E[X]\)^2 quantifies dispersion around the mean.) Tj
+ET
+BT /F1 9 Tf 0.447 0.482 0.549 rg 1 0 0 1 48 36 Tm
+(EduVault E-Learning Material Repository - Sample Academic Resource) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001340 00000 n 
+0000001410 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+1485
+%%EOF

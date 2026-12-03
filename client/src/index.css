@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7F8FC;
+    color: #26334A;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-overlay {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .ev-card {
+    @apply bg-white border border-[#E8EAF1] rounded-[16px] shadow-card transition-all duration-200;
+  }
+
+  .ev-card-hover {
+    @apply ev-card hover:shadow-cardHover hover:-translate-y-0.5 hover:border-[#A5A0D5]/60;
+  }
+
+  .ev-input {
+    @apply w-full rounded-[12px] border border-[#E8EAF1] bg-white px-3.5 py-2.5 text-sm text-[#26334A] placeholder-[#727B8C]/75 outline-none transition focus:border-[#6C63B5] focus:ring-2 focus:ring-[#6C63B5]/15;
+  }
+
+  .ev-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#6C63B5] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#574FA0] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .ev-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#E8EAF1] bg-white px-4 py-2.5 text-sm font-medium text-[#26334A] transition hover:bg-[#F7F8FC] hover:border-[#A5A0D5] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+}

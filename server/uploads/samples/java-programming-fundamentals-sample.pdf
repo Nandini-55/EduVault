@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 1225 >> stream
+0.424 0.388 0.710 rg
+48 770 499 4 re f
+BT /F2 10 Tf 0.424 0.388 0.710 rg 48 752 Td
+(EDUVAULT STUDY GUIDE  |  PROGRAMMING  |  Object-Oriented Java) Tj ET
+BT /F2 18 Tf 0.149 0.200 0.290 rg
+1 0 0 1 48 720 Tm (Java Programming Fundamentals) Tj
+ET
+0.910 0.918 0.945 RG 1 w 48 688 m 547 688 l S
+BT /F2 12 Tf 0.149 0.200 0.290 rg 1 0 0 1 48 664 Tm (1. Platform Independence & JVM) Tj ET
+BT /F1 10.5 Tf 0.280 0.320 0.400 rg
+1 0 0 1 48 646 Tm (Java source files \(.java\) compile to platform-neutral bytecode \(.class\) executed) Tj
+1 0 0 1 48 631 Tm (by the Java Virtual Machine \(JVM\). This enables write-once, run-anywhere) Tj
+1 0 0 1 48 616 Tm (portability across operating systems.) Tj
+ET
+BT /F2 12 Tf 0.149 0.200 0.290 rg 1 0 0 1 48 588 Tm (2. Object-Oriented Pillars) Tj ET
+BT /F1 10.5 Tf 0.280 0.320 0.400 rg
+1 0 0 1 48 570 Tm (Encapsulation hides internal state behind getters and setters; Inheritance) Tj
+1 0 0 1 48 555 Tm (promotes code reuse via extends; Polymorphism allows dynamic method dispatch;) Tj
+1 0 0 1 48 540 Tm (Abstraction defines contracts via interfaces and abstract classes.) Tj
+ET
+BT /F1 9 Tf 0.447 0.482 0.549 rg 1 0 0 1 48 36 Tm
+(EduVault E-Learning Material Repository - Sample Academic Resource) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001528 00000 n 
+0000001598 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+1673
+%%EOF
